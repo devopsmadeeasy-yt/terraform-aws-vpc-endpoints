@@ -1,0 +1,16 @@
+Use Terraform 1.11.x and AWS provider 6.0.0 in a disposable dev directory.
+Only terraform init -backend=false, validate, and mock terraform test.
+This references existing VPC infrastructure, not deployment-ready account IDs.
+For real use select the correct region, VPC, private subnets (one per AZ),
+route tables, and app security group. Enable VPC DNS support and hostnames.
+App security group must permit HTTPS egress. IAM and endpoint policies still apply.
+Gateway endpoints for S3/DynamoDB incur no additional endpoint fee; interface
+endpoints have hourly per-AZ and data processing charges. No NAT or deployment
+is performed. Mock results do not establish actual DNS, service reachability,
+permissions or AWS acceptance. Delete the disposable folder after the test.
+References:
+https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html
+https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html
+https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/vpc_endpoint
+https://developer.hashicorp.com/terraform/language/tests/mocking

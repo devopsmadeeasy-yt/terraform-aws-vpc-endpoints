@@ -1,0 +1,1 @@
+Terraform 1.11.x with AWS provider 6.0.0; isolated init -backend=false, validate and mock plan test only; cleanup local folder.
